@@ -103,6 +103,20 @@
             box-shadow: 0 24px 60px -18px rgba(28, 25, 23, 0.12), 0 0 0 1px rgba(231, 228, 220, 0.9);
         }
 
+        /* Light dim red weekend tint */
+        .weekend-cell {
+            background-color: rgba(254, 226, 226, 0.45);
+        }
+        .weekend-cell:hover {
+            background-color: rgba(254, 226, 226, 0.72);
+        }
+        .weekend-col-head {
+            background-color: rgba(254, 226, 226, 0.55);
+        }
+        .weekend-col-cell {
+            background-color: rgba(254, 226, 226, 0.36);
+        }
+
         /* Mobile Bottom Sheet transition for Selected Day Panel */
         @media (max-width: 1023px) {
             #dayPanelDrawer {
@@ -151,17 +165,28 @@
     <!-- ========================================== -->
     <section id="landingGate" class="flex-1 flex flex-col justify-between px-4 py-6 sm:px-6 sm:py-10">
         <!-- Minimal Landing Top Bar -->
-        <div class="max-w-5xl w-full mx-auto flex items-center justify-between">
+        <div class="max-w-5xl w-full mx-auto flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-700 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-900/15">
                     <i data-lucide="building-2" class="w-4 h-4"></i>
                 </div>
                 <span class="font-serif-display text-lg font-semibold text-stone-900 tracking-tight">WFO Planner</span>
             </div>
-            <span id="landingSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50/90 text-amber-800 border border-amber-200/80">
-                <span id="landingSyncDot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-                <span id="landingSyncText">Connecting...</span>
-            </span>
+            <div class="flex items-center gap-2">
+                <span id="landingSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50/90 text-amber-800 border border-amber-200/80">
+                    <span id="landingSyncDot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                    <span id="landingSyncText">Connecting...</span>
+                </span>
+                <button
+                    type="button"
+                    onclick="window.app.openAboutModal()"
+                    title="About WFO Planner"
+                    aria-label="About WFO Planner"
+                    class="w-9 h-9 rounded-xl bg-white/90 hover:bg-white border border-stone-200/90 text-stone-600 hover:text-emerald-800 flex items-center justify-center shadow-sm transition-all active:scale-95"
+                >
+                    <i data-lucide="info" class="w-4 h-4"></i>
+                </button>
+            </div>
         </div>
 
         <!-- Centered Hero + Team Code Card -->
@@ -378,8 +403,8 @@
                             <button id="mobilePaintBtnLeave" onclick="window.app.setPaintMode('leave')" class="min-h-[42px] rounded-xl text-xs font-semibold border transition-all active:scale-95 flex items-center justify-center gap-1">
                                 Leave
                             </button>
-                            <button id="mobilePaintBtnClear" onclick="window.app.setPaintMode('clear')" class="min-h-[42px] rounded-xl text-xs font-semibold border transition-all active:scale-95 flex items-center justify-center gap-1">
-                                Clear
+                            <button id="mobilePaintBtnOd" onclick="window.app.setPaintMode('od')" class="min-h-[42px] rounded-xl text-xs font-semibold border transition-all active:scale-95 flex items-center justify-center gap-1">
+                                OD
                             </button>
                         </div>
                     </div>
@@ -469,8 +494,8 @@
                                     <button id="desktopPaintBtnLeave" onclick="window.app.setPaintMode('leave')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1.5">
                                         <span class="w-2 h-2 rounded-full bg-amber-500"></span> Leave
                                     </button>
-                                    <button id="desktopPaintBtnClear" onclick="window.app.setPaintMode('clear')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1.5">
-                                        <i data-lucide="eraser" class="w-3 h-3"></i> Clear
+                                    <button id="desktopPaintBtnOd" onclick="window.app.setPaintMode('od')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-violet-600"></span> OD
                                     </button>
                                 </div>
                                 <div class="flex items-center gap-2">
@@ -491,35 +516,45 @@
                                     <button onclick="window.app.setPaintMode('wfo')" id="miniSwitchWfo" class="px-2 py-1 rounded-md text-[10px] font-bold border transition-all">WFO</button>
                                     <button onclick="window.app.setPaintMode('wfh')" id="miniSwitchWfh" class="px-2 py-1 rounded-md text-[10px] font-bold border transition-all">WFH</button>
                                     <button onclick="window.app.setPaintMode('leave')" id="miniSwitchLeave" class="px-2 py-1 rounded-md text-[10px] font-bold border transition-all">PTO</button>
-                                    <button onclick="window.app.setPaintMode('clear')" id="miniSwitchClear" class="px-2 py-1 rounded-md text-[10px] font-bold border transition-all">Clr</button>
+                                    <button onclick="window.app.setPaintMode('od')" id="miniSwitchOd" class="px-2 py-1 rounded-md text-[10px] font-bold border transition-all">OD</button>
                                     <button onclick="window.app.setPaintMode(null)" class="ml-0.5 px-2.5 py-1 rounded-md text-[10px] font-bold bg-stone-900 text-white active:scale-95">Done</button>
                                 </div>
                             </div>
 
                             <!-- Legend Bar (Mobile idle state) -->
                             <div id="mobileLegendBar" class="lg:hidden px-3 py-2 bg-stone-50/80 border-b border-stone-200/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-600">
-                                <div class="flex items-center gap-3">
-                                    <span class="inline-flex items-center gap-1.5 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> WFO</span>
-                                    <span class="inline-flex items-center gap-1.5 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> WFH</span>
-                                    <span class="inline-flex items-center gap-1.5 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Leave</span>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="inline-flex items-center gap-1 font-medium"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> WFO</span>
+                                    <span class="inline-flex items-center gap-1 font-medium"><span class="w-2 h-2 rounded-full bg-sky-600"></span> WFH</span>
+                                    <span class="inline-flex items-center gap-1 font-medium"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Leave</span>
+                                    <span class="inline-flex items-center gap-1 font-medium"><span class="w-2 h-2 rounded-full bg-violet-600"></span> OD</span>
                                 </div>
                                 <span class="text-stone-400">Tap day for team</span>
                             </div>
 
-                            <!-- Weekday Headers (Mon - Sun) -->
-                            <div class="grid grid-cols-7 border-b border-stone-200/70 bg-stone-50/50 text-center text-[11px] sm:text-xs font-semibold text-stone-500 py-2">
-                                <div><span class="sm:hidden">M</span><span class="hidden sm:inline">Mon</span></div>
-                                <div><span class="sm:hidden">T</span><span class="hidden sm:inline">Tue</span></div>
-                                <div><span class="sm:hidden">W</span><span class="hidden sm:inline">Wed</span></div>
-                                <div><span class="sm:hidden">T</span><span class="hidden sm:inline">Thu</span></div>
-                                <div><span class="sm:hidden">F</span><span class="hidden sm:inline">Fri</span></div>
-                                <div class="text-stone-400"><span class="sm:hidden">S</span><span class="hidden sm:inline">Sat</span></div>
-                                <div class="text-stone-400"><span class="sm:hidden">S</span><span class="hidden sm:inline">Sun</span></div>
+                            <!-- Weekday Headers (Sun - Sat, dim red on Sun & Sat) -->
+                            <div class="grid grid-cols-7 border-b border-stone-200/70 bg-stone-50/50 text-center text-[11px] sm:text-xs font-semibold text-stone-500">
+                                <div class="py-2 weekend-col-head text-rose-500"><span class="sm:hidden">S</span><span class="hidden sm:inline">Sun</span></div>
+                                <div class="py-2"><span class="sm:hidden">M</span><span class="hidden sm:inline">Mon</span></div>
+                                <div class="py-2"><span class="sm:hidden">T</span><span class="hidden sm:inline">Tue</span></div>
+                                <div class="py-2"><span class="sm:hidden">W</span><span class="hidden sm:inline">Wed</span></div>
+                                <div class="py-2"><span class="sm:hidden">T</span><span class="hidden sm:inline">Thu</span></div>
+                                <div class="py-2"><span class="sm:hidden">F</span><span class="hidden sm:inline">Fri</span></div>
+                                <div class="py-2 weekend-col-head text-rose-500"><span class="sm:hidden">S</span><span class="hidden sm:inline">Sat</span></div>
                             </div>
 
                             <!-- Calendar Grid -->
                             <div id="calendarGrid" class="grid grid-cols-7 divide-x divide-y divide-stone-100">
                                 <!-- Dynamically populated -->
+                            </div>
+
+                            <!-- Calendar Footer: Quick Tip & Clear All Month Action -->
+                            <div class="px-3 sm:px-4 py-2.5 bg-stone-50/85 border-t border-stone-200/70 flex items-center justify-between gap-3">
+                                <span class="text-[11px] sm:text-xs text-stone-400 truncate">Tap an already-marked date in Quick-Mark to toggle off</span>
+                                <button type="button" onclick="window.app.openClearConfirm()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50/90 hover:bg-rose-100 border border-rose-200/80 transition-all active:scale-95 shrink-0">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    <span>Clear All</span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -549,7 +584,13 @@
 
                         <!-- Single-Day Status Selector for Selected Date -->
                         <div class="py-3.5 border-b border-stone-100">
-                            <p class="text-xs font-semibold text-stone-600 mb-2.5">Your Plan for This Day</p>
+                            <div class="flex items-center justify-between mb-2.5">
+                                <p class="text-xs font-semibold text-stone-600">Your Plan for This Day</p>
+                                <button id="btnClearDay" onclick="window.app.setMyDayStatus(null)" class="text-[11px] font-semibold text-stone-400 hover:text-rose-600 transition-colors inline-flex items-center gap-1">
+                                    <i data-lucide="x-circle" class="w-3 h-3"></i>
+                                    Clear day
+                                </button>
+                            </div>
                             <div class="grid grid-cols-2 gap-2">
                                 <button id="btnStatusWfo" onclick="window.app.setMyDayStatus('wfo')" class="min-h-[42px] py-2.5 px-3 rounded-xl text-xs font-semibold border transition-all active:scale-[0.98] flex items-center justify-center gap-1.5">
                                     <i data-lucide="building-2" class="w-3.5 h-3.5"></i> In Office
@@ -560,8 +601,8 @@
                                 <button id="btnStatusLeave" onclick="window.app.setMyDayStatus('leave')" class="min-h-[42px] py-2.5 px-3 rounded-xl text-xs font-semibold border transition-all active:scale-[0.98] flex items-center justify-center gap-1.5">
                                     <i data-lucide="palm-tree" class="w-3.5 h-3.5"></i> Leave / PTO
                                 </button>
-                                <button id="btnStatusClear" onclick="window.app.setMyDayStatus(null)" class="min-h-[42px] py-2.5 px-3 rounded-xl text-xs font-semibold border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all active:scale-[0.98] flex items-center justify-center gap-1.5">
-                                    <i data-lucide="x" class="w-3.5 h-3.5"></i> Clear
+                                <button id="btnStatusOd" onclick="window.app.setMyDayStatus('od')" class="min-h-[42px] py-2.5 px-3 rounded-xl text-xs font-semibold border transition-all active:scale-[0.98] flex items-center justify-center gap-1.5">
+                                    <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> OD
                                 </button>
                             </div>
                         </div>
@@ -588,6 +629,17 @@
                                     <span id="dayCountWfh" class="text-xs font-semibold text-stone-400">0</span>
                                 </div>
                                 <div id="dayListWfh" class="space-y-1.5"></div>
+                            </div>
+
+                            <!-- On Duty (OD) Group -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-semibold text-violet-800 flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-violet-600"></span> On Duty (OD)
+                                    </span>
+                                    <span id="dayCountOd" class="text-xs font-semibold text-stone-400">0</span>
+                                </div>
+                                <div id="dayListOd" class="space-y-1.5"></div>
                             </div>
 
                             <!-- Leave Group -->
@@ -630,7 +682,7 @@
                     <!-- Dynamically populated -->
                 </div>
 
-                <!-- Full Monthly Matrix Table -->
+                <!-- Full Monthly Matrix Table (Includes Sat & Sun) -->
                 <div class="surface-card rounded-2xl border border-stone-200/80 overflow-hidden">
                     <div class="p-3.5 sm:p-4 border-b border-stone-200/80 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
@@ -639,10 +691,11 @@
                                 Swipe <i data-lucide="arrow-right" class="w-2.5 h-2.5"></i>
                             </span>
                         </div>
-                        <div class="flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs text-stone-500">
+                        <div class="flex items-center flex-wrap gap-2.5 sm:gap-3 text-[11px] sm:text-xs text-stone-500">
                             <span class="inline-flex items-center gap-1"><span class="w-4 h-4 rounded bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center">O</span> Office</span>
                             <span class="inline-flex items-center gap-1"><span class="w-4 h-4 rounded bg-sky-100 text-sky-800 text-[10px] font-bold flex items-center justify-center">H</span> WFH</span>
                             <span class="inline-flex items-center gap-1"><span class="w-4 h-4 rounded bg-amber-100 text-amber-800 text-[10px] font-bold flex items-center justify-center">L</span> Leave</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-5 h-4 rounded bg-violet-600 text-white text-[9px] font-bold flex items-center justify-center">OD</span> On Duty</span>
                         </div>
                     </div>
                     <div class="overflow-x-auto touch-scroll-x">
@@ -770,6 +823,108 @@
         </div>
     </div>
 
+    <!-- MODAL 3: Clear All Month Confirmation -->
+    <div id="clearModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/50 backdrop-blur-sm sm:p-4">
+        <div class="modal-panel bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-sm w-full p-5 sm:p-6 border border-stone-200/80" style="padding-bottom: calc(1.5rem + var(--safe-bottom));">
+            <div class="sm:hidden flex justify-center -mt-1 mb-3">
+                <div class="w-10 h-1.5 rounded-full bg-stone-200"></div>
+            </div>
+            <div class="flex items-center gap-2.5 mb-2">
+                <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-700 border border-rose-200/70 flex items-center justify-center shrink-0">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </div>
+                <h3 class="font-serif-display text-lg font-semibold text-stone-900">Clear All Dates?</h3>
+            </div>
+            <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">
+                This will clear all of your planned WFO, WFH, Leave, and OD entries for <strong id="clearModalMonthLabel" class="text-stone-700">this month</strong>. Teammates' plans will not be affected.
+            </p>
+            <div class="flex gap-2 mt-5">
+                <button type="button" onclick="window.app.closeClearConfirm()" class="flex-1 min-h-[44px] py-2.5 rounded-xl border border-stone-200 text-sm font-semibold text-stone-600 hover:bg-stone-50">Cancel</button>
+                <button type="button" onclick="window.app.confirmClearMonth()" class="flex-1 min-h-[44px] py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold active:scale-[0.98] transition-all">Yes, Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: About WFO Planner -->
+    <div id="aboutModal" onclick="if (event.target === this) window.app.closeAboutModal()" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/50 backdrop-blur-sm sm:p-4">
+        <div class="modal-panel bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-md w-full p-5 sm:p-6 border border-stone-200/80 max-h-[90dvh] overflow-y-auto" style="padding-bottom: calc(1.5rem + var(--safe-bottom));">
+            <div class="sm:hidden flex justify-center -mt-1 mb-3">
+                <div class="w-10 h-1.5 rounded-full bg-stone-200"></div>
+            </div>
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-teal-600 text-white flex items-center justify-center shadow-sm shadow-emerald-900/15 shrink-0">
+                        <i data-lucide="building-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif-display text-lg font-semibold text-stone-900">About WFO Planner</h3>
+                        <p class="text-xs text-stone-500">Hybrid team attendance, effortlessly synced</p>
+                    </div>
+                </div>
+                <button type="button" onclick="window.app.closeAboutModal()" aria-label="Close about dialog" class="p-2 rounded-xl text-stone-400 hover:bg-stone-100 hover:text-stone-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <p class="text-xs sm:text-[13px] text-stone-600 leading-relaxed">
+                WFO Planner helps hybrid teams coordinate in-office days, WFH, Leave, and On Duty schedules in real time without spreadsheets or sign-up friction. Create or join a private team code to see who is in the office today and track your monthly office target.
+            </p>
+
+            <!-- Feature Highlights -->
+            <div class="grid grid-cols-2 gap-2 mt-4">
+                <div class="rounded-2xl bg-stone-50 border border-stone-200/70 p-3">
+                    <div class="flex items-center gap-1.5 text-emerald-800 text-xs font-semibold">
+                        <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                        Live Sync
+                    </div>
+                    <p class="text-[11px] text-stone-500 mt-1 leading-snug">Instant Firestore updates across mobile &amp; desktop.</p>
+                </div>
+                <div class="rounded-2xl bg-stone-50 border border-stone-200/70 p-3">
+                    <div class="flex items-center gap-1.5 text-emerald-800 text-xs font-semibold">
+                        <i data-lucide="calendar-check-2" class="w-3.5 h-3.5"></i>
+                        Quick-Mark
+                    </div>
+                    <p class="text-[11px] text-stone-500 mt-1 leading-snug">Select WFO, WFH, Leave, or OD and tap multiple dates.</p>
+                </div>
+                <div class="rounded-2xl bg-stone-50 border border-stone-200/70 p-3">
+                    <div class="flex items-center gap-1.5 text-emerald-800 text-xs font-semibold">
+                        <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                        Name Key Sync
+                    </div>
+                    <p class="text-[11px] text-stone-500 mt-1 leading-snug">Case-insensitive name sync with zero duplicate profiles.</p>
+                </div>
+                <div class="rounded-2xl bg-stone-50 border border-stone-200/70 p-3">
+                    <div class="flex items-center gap-1.5 text-emerald-800 text-xs font-semibold">
+                        <i data-lucide="grid-3x3" class="w-3.5 h-3.5"></i>
+                        Team Matrix
+                    </div>
+                    <p class="text-[11px] text-stone-500 mt-1 leading-snug">Full monthly schedule view across every teammate.</p>
+                </div>
+            </div>
+
+            <!-- Developer Credit & LinkedIn -->
+            <div class="mt-5 pt-4 border-t border-stone-200/80 flex items-center justify-between gap-3">
+                <div>
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Developed By</p>
+                    <p class="font-serif-display text-base font-semibold text-stone-900 mt-0.5">Nagraj Naik</p>
+                </div>
+                <a
+                    href="https://www.linkedin.com/in/nagraj-naik-314710154/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Nagraj Naik on LinkedIn"
+                    title="Connect with Nagraj Naik on LinkedIn"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0A66C2]/10 hover:bg-[#0A66C2] text-[#0A66C2] hover:text-white border border-[#0A66C2]/25 text-xs font-semibold transition-all active:scale-95"
+                >
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                    <span>LinkedIn</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification Container (Top-center on mobile, bottom-right on desktop) -->
     <div id="toastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 sm:top-auto sm:left-auto sm:translate-x-0 sm:bottom-6 sm:right-6 z-50 flex flex-col gap-2 pointer-events-none w-[calc(100%-2rem)] max-w-xs sm:w-auto"></div>
 
@@ -823,24 +978,7 @@
                 const candidate = `${word}-${num}`;
                 if (!existingRooms.has(candidate)) return candidate;
             }
-            return `TEAM-${Math.floor(1000 + Math.random() * 9000)}`;
-        }
-
-        // Always formats display name with First Letter Capital (Title Case)
-        function formatDisplayName(name) {
-            const cleaned = (name || '').trim().replace(/\s+/g, ' ').slice(0, 30);
-            if (!cleaned) return '';
-            return cleaned
-                .toLowerCase()
-                .replace(/(^|[\s\-'])(\p{L})/gu, (match, sep, char) => sep + char.toUpperCase());
-        }
-
-        // Case-insensitive canonical primary key
-        function normalizeNameKey(name) {
-            const trimmed = (name || '').trim().toLowerCase().replace(/\s+/g, ' ');
-            if (!trimmed) return '';
-            return trimmed
-                .replace(/['"`\\\/\.#$\[\]]/g, '')
+            return `TEAM-${Math.floor(1000 + Math.random() * 9000)}`; }  // Always formats display name with First Letter Capital (Title Case) function formatDisplayName(name) { const cleaned = (name \vert{}\vert{} '').trim().replace(/\s+/g, ' ').slice(0, 30); if (!cleaned) return ''; return cleaned .toLowerCase() .replace(/(^\vert{}[\s\-'])(\p{L})/gu, (match, sep, char) => sep + char.toUpperCase()); }  // Case-insensitive canonical primary key function normalizeNameKey(name) { const trimmed = (name \vert{}\vert{} '').trim().toLowerCase().replace(/\s+/g, ' '); if (!trimmed) return ''; return trimmed .replace(/['"`\\\/\.#$\[\]]/g, '')
                 .replace(/\s+/g, '_')
                 .replace(/[^a-z0-9_\-\u00C0-\u024F\u0900-\u0D7F]/g, '')
                 .slice(0, 64);
@@ -914,7 +1052,7 @@
             selectedMonth: now.getMonth(),
             selectedDate: formatDateKey(now.getFullYear(), now.getMonth(), now.getDate()),
             activeTab: 'calendar',
-            paintMode: null, // null (inspect) | 'wfo' | 'wfh' | 'leave' | 'clear'
+            paintMode: null, // null (inspect) | 'wfo' | 'wfh' | 'leave' | 'od'
             filterMemberKey: 'ALL',
             filterWfoOnly: false,
             pickedColor: AVATAR_COLORS[0],
@@ -979,13 +1117,11 @@
                     await navigator.share(sharePayload);
                     return;
                 } catch (err) {
-                    // User dismissed/cancelled the native share sheet — stay silent
                     if (err && err.name === 'AbortError') return;
                     console.warn("Web Share API failed, falling back to clipboard:", err);
                 }
             }
 
-            // Fallback for desktop browsers that do not support navigator.share
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 try {
                     await navigator.clipboard.writeText(inviteUrl);
@@ -1352,1116 +1488,3 @@
 
             const patch = {
                 displayName: formatDisplayName(profile.displayName),
-                updatedAt: Date.now(),
-                uid: state.currentUser.uid
-            };
-            Object.entries(dateUpdates).forEach(([dateKey, status]) => {
-                patch[`plans.${dateKey}`] = status === null ? deleteField() : status;
-            });
-
-            try {
-                await updateDoc(docRef, patch);
-                return true;
-            } catch (err) {
-                console.warn("Atomic update fallback to setDoc:", err);
-                return await saveProfileRecord(profile.nameKey, {
-                    displayName: formatDisplayName(profile.displayName),
-                    color: profile.color,
-                    targetDays: profile.targetDays || 10,
-                    plans: nextPlans
-                });
-            }
-        }
-
-        // ==========================================
-        // 7. RENDERING FUNCTIONS
-        // ==========================================
-        function updateHeaderUI() {
-            document.getElementById('headerRoomCode').textContent = state.roomCode || '';
-            document.getElementById('matrixRoomLabel').textContent = state.roomCode || '';
-
-            const avatar = document.getElementById('headerAvatar');
-            const nameEl = document.getElementById('headerUserName');
-
-            if (state.myProfile) {
-                const formatted = formatDisplayName(state.myProfile.displayName);
-                avatar.style.backgroundColor = state.myProfile.color || '#0f6e53';
-                avatar.textContent = getInitials(formatted);
-                nameEl.textContent = formatted;
-            } else {
-                avatar.style.backgroundColor = '#78716c';
-                avatar.textContent = '?';
-                nameEl.textContent = 'Join Team';
-            }
-
-            const filterSelect = document.getElementById('memberFilterSelect');
-            const prevVal = state.filterMemberKey;
-            filterSelect.innerHTML = `<option value="ALL">All Teammates (${state.members.length})</option>`;
-            state.members.forEach(m => {
-                const opt = document.createElement('option');
-                opt.value = m.nameKey;
-                opt.textContent = formatDisplayName(m.displayName) + (isMe(m) ? ' (You)' : '');
-                filterSelect.appendChild(opt);
-            });
-            filterSelect.value = state.members.some(m => m.nameKey === prevVal) ? prevVal : 'ALL';
-            state.filterMemberKey = filterSelect.value;
-        }
-
-        function renderAll() {
-            if (!state.roomCode) return;
-            renderInOfficeToday();
-            renderKPIs();
-            renderPaintModeUI();
-            renderCalendar();
-            renderDayPanel();
-            if (state.activeTab === 'team') {
-                renderTeamOverview();
-            }
-            lucide.createIcons();
-        }
-
-        function getMonthPrefix() {
-            return `${state.selectedYear}-${String(state.selectedMonth + 1).padStart(2, '0')}-`;
-        }
-
-        function countMemberWfoInMonth(member, monthPrefix) {
-            if (!member || !member.plans) return 0;
-            return Object.entries(member.plans).filter(([dateKey, status]) =>
-                dateKey.startsWith(monthPrefix) && status === 'wfo'
-            ).length;
-        }
-
-        function renderPaintModeUI() {
-            const mode = state.paintMode;
-
-            const modeMeta = {
-                wfo: {
-                    label: 'Marking WFO · Tap dates to add/remove',
-                    desktopHint: 'Click dates to toggle In Office (WFO)',
-                    bannerBg: 'bg-emerald-50 border-emerald-200/80 text-emerald-900',
-                    dot: 'bg-emerald-600',
-                    cardRing: 'ring-2 ring-emerald-500/40 border-emerald-300',
-                    mobileCardRing: 'ring-2 ring-emerald-500/35 border-emerald-300'
-                },
-                wfh: {
-                    label: 'Marking WFH · Tap dates to add/remove',
-                    desktopHint: 'Click dates to toggle Work From Home',
-                    bannerBg: 'bg-sky-50 border-sky-200/80 text-sky-900',
-                    dot: 'bg-sky-600',
-                    cardRing: 'ring-2 ring-sky-500/40 border-sky-300',
-                    mobileCardRing: 'ring-2 ring-sky-500/35 border-sky-300'
-                },
-                leave: {
-                    label: 'Marking Leave · Tap dates to add/remove',
-                    desktopHint: 'Click dates to toggle Leave / PTO',
-                    bannerBg: 'bg-amber-50 border-amber-200/80 text-amber-900',
-                    dot: 'bg-amber-500',
-                    cardRing: 'ring-2 ring-amber-400/50 border-amber-300',
-                    mobileCardRing: 'ring-2 ring-amber-400/45 border-amber-300'
-                },
-                clear: {
-                    label: 'Clear mode · Tap planned dates to clear',
-                    desktopHint: 'Click any planned date to clear it',
-                    bannerBg: 'bg-rose-50 border-rose-200/80 text-rose-900',
-                    dot: 'bg-rose-600',
-                    cardRing: 'ring-2 ring-rose-400/45 border-rose-300',
-                    mobileCardRing: 'ring-2 ring-rose-400/40 border-rose-300'
-                }
-            };
-
-            const active = mode ? modeMeta[mode] : null;
-
-            // Mobile Top Paint Card
-            const mobileCard = document.getElementById('mobilePaintCard');
-            const mobileStatus = document.getElementById('mobilePaintStatusLabel');
-            const mobileInspectBtn = document.getElementById('mobileDayInspectBtn');
-            const mobileDoneBtn = document.getElementById('mobilePaintDoneBtn');
-
-            mobileCard.className = `order-2 lg:hidden surface-card rounded-2xl border p-3.5 sm:p-4 space-y-3 transition-all ${
-                active ? active.mobileCardRing : 'border-stone-200/80'
-            }`;
-
-            mobileStatus.textContent = active ? active.label : 'Pick a type, then tap dates below';
-            mobileStatus.className = active
-                ? 'text-xs font-semibold text-stone-800 mt-0.5 truncate'
-                : 'text-xs font-medium text-stone-500 mt-0.5 truncate';
-
-            mobileInspectBtn.classList.toggle('hidden', Boolean(active));
-            mobileDoneBtn.classList.toggle('hidden', !active);
-
-            const mBtnStyles = {
-                wfo: mode === 'wfo'
-                    ? 'min-h-[42px] rounded-xl text-xs font-bold border-2 border-emerald-700 bg-emerald-700 text-white shadow-sm ring-2 ring-emerald-700/20 transition-all active:scale-95 flex items-center justify-center gap-1'
-                    : 'min-h-[42px] rounded-xl text-xs font-semibold border border-emerald-200 bg-emerald-50/90 text-emerald-800 transition-all active:scale-95 flex items-center justify-center gap-1',
-                wfh: mode === 'wfh'
-                    ? 'min-h-[42px] rounded-xl text-xs font-bold border-2 border-sky-700 bg-sky-700 text-white shadow-sm ring-2 ring-sky-700/20 transition-all active:scale-95 flex items-center justify-center gap-1'
-                    : 'min-h-[42px] rounded-xl text-xs font-semibold border border-sky-200 bg-sky-50/90 text-sky-800 transition-all active:scale-95 flex items-center justify-center gap-1',
-                leave: mode === 'leave'
-                    ? 'min-h-[42px] rounded-xl text-xs font-bold border-2 border-amber-500 bg-amber-500 text-white shadow-sm ring-2 ring-amber-500/20 transition-all active:scale-95 flex items-center justify-center gap-1'
-                    : 'min-h-[42px] rounded-xl text-xs font-semibold border border-amber-200 bg-amber-50/90 text-amber-800 transition-all active:scale-95 flex items-center justify-center gap-1',
-                clear: mode === 'clear'
-                    ? 'min-h-[42px] rounded-xl text-xs font-bold border-2 border-rose-600 bg-rose-600 text-white shadow-sm ring-2 ring-rose-600/20 transition-all active:scale-95 flex items-center justify-center gap-1'
-                    : 'min-h-[42px] rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-600 transition-all active:scale-95 flex items-center justify-center gap-1'
-            };
-
-            document.getElementById('mobilePaintBtnWfo').className = mBtnStyles.wfo;
-            document.getElementById('mobilePaintBtnWfh').className = mBtnStyles.wfh;
-            document.getElementById('mobilePaintBtnLeave').className = mBtnStyles.leave;
-            document.getElementById('mobilePaintBtnClear').className = mBtnStyles.clear;
-
-            // Calendar card highlight
-            const calCard = document.getElementById('calendarCard');
-            calCard.className = `surface-card rounded-2xl border overflow-hidden transition-all ${
-                active ? active.cardRing : 'border-stone-200/80'
-            }`;
-
-            // Mobile Calendar Sticky Paint Banner vs Legend
-            const mobileBanner = document.getElementById('mobileCalendarPaintBanner');
-            const mobileLegend = document.getElementById('mobileLegendBar');
-            if (active) {
-                mobileBanner.className = `lg:hidden px-3 py-2 border-b flex items-center justify-between gap-2 ${active.bannerBg}`;
-                document.getElementById('mobileBannerDot').className = `w-2 h-2 rounded-full shrink-0 animate-pulse ${active.dot}`;
-                document.getElementById('mobileBannerText').textContent =
-                    mode === 'wfo' ? 'Marking WFO' :
-                    mode === 'wfh' ? 'Marking WFH' :
-                    mode === 'leave' ? 'Marking Leave' : 'Clear Mode';
-                mobileLegend.classList.add('hidden');
-            } else {
-                mobileBanner.className = 'hidden lg:hidden';
-                mobileLegend.classList.remove('hidden');
-            }
-
-            // Mini switchers inside Mobile Calendar Banner
-            document.getElementById('miniSwitchWfo').className = mode === 'wfo'
-                ? 'px-2 py-1 rounded-md text-[10px] font-bold bg-emerald-700 text-white border border-emerald-700'
-                : 'px-2 py-1 rounded-md text-[10px] font-bold bg-white/80 text-emerald-800 border border-emerald-200';
-            document.getElementById('miniSwitchWfh').className = mode === 'wfh'
-                ? 'px-2 py-1 rounded-md text-[10px] font-bold bg-sky-700 text-white border border-sky-700'
-                : 'px-2 py-1 rounded-md text-[10px] font-bold bg-white/80 text-sky-800 border border-sky-200';
-            document.getElementById('miniSwitchLeave').className = mode === 'leave'
-                ? 'px-2 py-1 rounded-md text-[10px] font-bold bg-amber-500 text-white border border-amber-500'
-                : 'px-2 py-1 rounded-md text-[10px] font-bold bg-white/80 text-amber-800 border border-amber-200';
-            document.getElementById('miniSwitchClear').className = mode === 'clear'
-                ? 'px-2 py-1 rounded-md text-[10px] font-bold bg-rose-600 text-white border border-rose-600'
-                : 'px-2 py-1 rounded-md text-[10px] font-bold bg-white/80 text-stone-600 border border-stone-200';
-
-            // Desktop Calendar Paint Toolbar
-            document.getElementById('desktopPaintBtnWfo').className = mode === 'wfo'
-                ? 'px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-700 bg-emerald-700 text-white shadow-sm transition-all flex items-center gap-1.5'
-                : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-200 bg-white text-emerald-800 hover:bg-emerald-50 transition-all flex items-center gap-1.5';
-            document.getElementById('desktopPaintBtnWfh').className = mode === 'wfh'
-                ? 'px-3 py-1.5 rounded-lg text-xs font-bold border border-sky-700 bg-sky-700 text-white shadow-sm transition-all flex items-center gap-1.5'
-                : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-200 bg-white text-sky-800 hover:bg-sky-50 transition-all flex items-center gap-1.5';
-            document.getElementById('desktopPaintBtnLeave').className = mode === 'leave'
-                ? 'px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-500 bg-amber-500 text-white shadow-sm transition-all flex items-center gap-1.5'
-                : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-200 bg-white text-amber-800 hover:bg-amber-50 transition-all flex items-center gap-1.5';
-            document.getElementById('desktopPaintBtnClear').className = mode === 'clear'
-                ? 'px-3 py-1.5 rounded-lg text-xs font-bold border border-rose-600 bg-rose-600 text-white shadow-sm transition-all flex items-center gap-1.5'
-                : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-200 bg-white text-stone-600 hover:bg-stone-100 transition-all flex items-center gap-1.5';
-
-            document.getElementById('desktopPaintBtnWfo').innerHTML = `<span class="w-2 h-2 rounded-full ${mode === 'wfo' ? 'bg-white' : 'bg-emerald-600'}"></span> In Office`;
-            document.getElementById('desktopPaintBtnWfh').innerHTML = `<span class="w-2 h-2 rounded-full ${mode === 'wfh' ? 'bg-white' : 'bg-sky-600'}"></span> WFH`;
-            document.getElementById('desktopPaintBtnLeave').innerHTML = `<span class="w-2 h-2 rounded-full ${mode === 'leave' ? 'bg-white' : 'bg-amber-500'}"></span> Leave`;
-            document.getElementById('desktopPaintBtnClear').innerHTML = `<i data-lucide="eraser" class="w-3 h-3"></i> Clear`;
-
-            const dHint = document.getElementById('desktopPaintHint');
-            dHint.textContent = active ? active.desktopHint : 'Pick a type, then click dates to apply';
-            dHint.className = active ? 'text-xs font-semibold text-stone-700' : 'text-xs text-stone-400';
-            document.getElementById('desktopPaintDoneBtn').classList.toggle('hidden', !active);
-        }
-
-        function renderInOfficeToday() {
-            const today = new Date();
-            const todayKey = getTodayKey();
-            const todayLabel = today.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-
-            document.getElementById('inOfficeTodayDate').textContent = todayLabel;
-
-            const wfoToday = [];
-            const wfhToday = [];
-
-            state.members.forEach(member => {
-                const st = member.plans?.[todayKey];
-                if (st === 'wfo') wfoToday.push(member);
-                else if (st === 'wfh') wfhToday.push(member);
-            });
-
-            document.getElementById('inOfficeTodayCount').textContent = `${wfoToday.length} in office`;
-
-            const container = document.getElementById('inOfficeTodayList');
-            let html = '';
-
-            if (wfoToday.length === 0) {
-                html += `<p class="text-xs text-stone-400 italic">No one is scheduled in office today yet.</p>`;
-            } else {
-                html += `
-                    <div class="flex flex-wrap gap-2">
-                        ${wfoToday.map(member => {
-                            const name = formatDisplayName(member.displayName);
-                            return `
-                                <div class="inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-xl bg-emerald-50/90 border border-emerald-200/80">
-                                    <span class="w-6 h-6 rounded-lg text-[10px] font-bold text-white flex items-center justify-center shrink-0" style="background-color: ${member.color || '#0f6e53'}">
-                                        ${getInitials(name)}
-                                    </span>
-                                    <span class="text-xs font-semibold text-stone-800">
-                                        ${escapeHtml(name)}${isMe(member) ? ' <span class="text-emerald-800 font-normal">(You)</span>' : ''}
-                                    </span>
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
-                `;
-            }
-
-            if (wfhToday.length > 0) {
-                html += `
-                    <div class="pt-2 border-t border-stone-100 flex items-center flex-wrap gap-1.5 text-[11px] text-stone-500">
-                        <span class="inline-flex items-center gap-1 font-semibold text-sky-800">
-                            <span class="w-1.5 h-1.5 rounded-full bg-sky-600"></span> WFH today:
-                        </span>
-                        <span class="text-stone-600">${wfhToday.map(m => escapeHtml(formatDisplayName(m.displayName)) + (isMe(m) ? ' (You)' : '')).join(', ')}</span>
-                    </div>
-                `;
-            }
-
-            container.innerHTML = html;
-        }
-
-        function renderKPIs() {
-            const monthPrefix = getMonthPrefix();
-            const target = state.myProfile?.targetDays || 10;
-            const planned = countMemberWfoInMonth(state.myProfile, monthPrefix);
-            const pct = Math.min(100, Math.round((planned / target) * 100));
-            const remaining = Math.max(0, target - planned);
-
-            const today = new Date();
-            const daysInMonth = new Date(state.selectedYear, state.selectedMonth + 1, 0).getDate();
-            let workingDaysLeft = 0;
-
-            for (let d = 1; d <= daysInMonth; d++) {
-                const dt = new Date(state.selectedYear, state.selectedMonth, d);
-                const dayOfWeek = dt.getDay();
-                const isWeekday = dayOfWeek !== 0 && dayOfWeek !== 6;
-                const isFutureOrToday =
-                    state.selectedYear > today.getFullYear() ||
-                    (state.selectedYear === today.getFullYear() && state.selectedMonth > today.getMonth()) ||
-                    (state.selectedYear === today.getFullYear() && state.selectedMonth === today.getMonth() && d >= today.getDate());
-
-                if (isWeekday && isFutureOrToday) {
-                    workingDaysLeft++;
-                }
-            }
-
-            document.getElementById('kpiPlannedCount').textContent = planned;
-            document.getElementById('kpiTargetCount').textContent = target;
-            document.getElementById('kpiProgressBar').style.width = `${pct}%`;
-
-            const pill = document.getElementById('kpiStatusPill');
-            const bar = document.getElementById('kpiProgressBar');
-
-            if (planned >= target) {
-                pill.textContent = 'Goal Met!';
-                pill.className = 'px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-100 text-emerald-800 shrink-0';
-                bar.className = 'h-full bg-gradient-to-r from-emerald-700 to-teal-500 rounded-full transition-all duration-500 ease-out';
-            } else if (remaining <= workingDaysLeft) {
-                pill.textContent = 'On Track';
-                pill.className = 'px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-sky-100 text-sky-800 shrink-0';
-                bar.className = 'h-full bg-gradient-to-r from-sky-600 to-cyan-500 rounded-full transition-all duration-500 ease-out';
-            } else {
-                pill.textContent = 'Behind Pace';
-                pill.className = 'px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-amber-100 text-amber-800 shrink-0';
-                bar.className = 'h-full bg-gradient-to-r from-amber-600 to-orange-400 rounded-full transition-all duration-500 ease-out';
-            }
-
-            document.getElementById('kpiRemainingText').textContent = remaining === 0
-                ? 'Minimum requirement achieved!'
-                : `${remaining} more day${remaining === 1 ? '' : 's'} needed`;
-            document.getElementById('kpiWorkingDaysLeft').textContent = `${workingDaysLeft} working day${workingDaysLeft === 1 ? '' : 's'} left`;
-        }
-
-        function renderCalendar() {
-            const monthDate = new Date(state.selectedYear, state.selectedMonth, 1);
-            const monthTitle = monthDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-            document.getElementById('calendarMonthLabel').textContent = monthTitle;
-            document.getElementById('matrixMonthLabel').textContent = monthTitle;
-
-            const grid = document.getElementById('calendarGrid');
-            grid.innerHTML = '';
-
-            let firstDayIndex = monthDate.getDay() - 1;
-            if (firstDayIndex < 0) firstDayIndex = 6;
-
-            const daysInMonth = new Date(state.selectedYear, state.selectedMonth + 1, 0).getDate();
-            const todayKey = getTodayKey();
-            const isPainting = Boolean(state.paintMode);
-
-            const visibleMembers = state.filterMemberKey === 'ALL'
-                ? state.members
-                : state.members.filter(m => m.nameKey === state.filterMemberKey);
-
-            for (let i = 0; i < firstDayIndex; i++) {
-                const emptyCell = document.createElement('div');
-                emptyCell.className = 'calendar-cell bg-stone-50/45 p-1.5 sm:p-2';
-                grid.appendChild(emptyCell);
-            }
-
-            for (let day = 1; day <= daysInMonth; day++) {
-                const dateKey = formatDateKey(state.selectedYear, state.selectedMonth, day);
-                const dt = new Date(state.selectedYear, state.selectedMonth, day);
-                const isWeekend = dt.getDay() === 0 || dt.getDay() === 6;
-                const isToday = dateKey === todayKey;
-                const isSelected = dateKey === state.selectedDate;
-
-                const myStatus = state.myProfile?.plans?.[dateKey] || null;
-                const wfoMembers = visibleMembers.filter(m => m.plans?.[dateKey] === 'wfo');
-
-                let statusBg = isWeekend ? 'bg-stone-50/85' : 'bg-white hover:bg-stone-50/80';
-                if (!state.filterWfoOnly || myStatus === 'wfo') {
-                    if (myStatus === 'wfo') statusBg = 'bg-emerald-50/55 hover:bg-emerald-50/85';
-                    else if (myStatus === 'wfh') statusBg = 'bg-sky-50/50 hover:bg-sky-50/80';
-                    else if (myStatus === 'leave') statusBg = 'bg-amber-50/55 hover:bg-amber-50/85';
-                }
-
-                let paintHover = '';
-                if (state.paintMode === 'wfo') paintHover = 'hover:ring-2 hover:ring-inset hover:ring-emerald-500/60 active:scale-[0.97]';
-                else if (state.paintMode === 'wfh') paintHover = 'hover:ring-2 hover:ring-inset hover:ring-sky-500/60 active:scale-[0.97]';
-                else if (state.paintMode === 'leave') paintHover = 'hover:ring-2 hover:ring-inset hover:ring-amber-500/60 active:scale-[0.97]';
-                else if (state.paintMode === 'clear') paintHover = 'hover:ring-2 hover:ring-inset hover:ring-rose-400/60 active:scale-[0.97]';
-
-                const cell = document.createElement('div');
-                cell.className = `calendar-cell p-1 sm:p-2 flex flex-col justify-between cursor-pointer transition-all relative select-none ${statusBg} ${paintHover} ${
-                    !isPainting && isSelected ? 'ring-2 ring-inset ring-stone-900 z-10' : ''
-                }`;
-
-                cell.onclick = () => window.app.handleCalendarCellClick(dateKey);
-
-                let desktopBadgeHtml = '';
-                let mobileStatusPillHtml = '';
-
-                if (!state.filterWfoOnly || myStatus === 'wfo') {
-                    const badgeClickAttr = isPainting
-                        ? ''
-                        : `onclick="event.stopPropagation(); window.app.cycleDayStatus('${dateKey}')" title="Click to cycle status"`;
-
-                    if (myStatus === 'wfo') {
-                        desktopBadgeHtml = `<button type="button" ${badgeClickAttr} class="hidden sm:inline-flex px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 hover:bg-emerald-200">WFO</button>`;
-                        mobileStatusPillHtml = `<span class="sm:hidden w-full text-center py-0.5 rounded text-[9px] font-bold leading-none bg-emerald-600 text-white">WFO</span>`;
-                    } else if (myStatus === 'wfh') {
-                        desktopBadgeHtml = `<button type="button" ${badgeClickAttr} class="hidden sm:inline-flex px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-sky-100 text-sky-800 border border-sky-200 hover:bg-sky-200">WFH</button>`;
-                        mobileStatusPillHtml = `<span class="sm:hidden w-full text-center py-0.5 rounded text-[9px] font-bold leading-none bg-sky-600 text-white">WFH</span>`;
-                    } else if (myStatus === 'leave') {
-                        desktopBadgeHtml = `<button type="button" ${badgeClickAttr} class="hidden sm:inline-flex px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 hover:bg-amber-200">PTO</button>`;
-                        mobileStatusPillHtml = `<span class="sm:hidden w-full text-center py-0.5 rounded text-[9px] font-bold leading-none bg-amber-500 text-white">PTO</span>`;
-                    } else if (!isWeekend && !isPainting) {
-                        desktopBadgeHtml = `<button type="button" onclick="event.stopPropagation(); window.app.cycleDayStatus('${dateKey}')" title="Quick mark In Office" class="hidden sm:flex w-5 h-5 rounded-md text-stone-300 hover:text-emerald-700 hover:bg-emerald-50 items-center justify-center transition-colors">+</button>`;
-                    }
-                }
-
-                let teamHtml = '';
-                if (wfoMembers.length > 0) {
-                    const shown = wfoMembers.slice(0, 3);
-                    const extra = wfoMembers.length - shown.length;
-                    teamHtml = `
-                        <div class="sm:hidden flex items-center justify-center gap-0.5 mt-0.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"></span>
-                            <span class="text-[9px] font-bold text-emerald-800 leading-none">${wfoMembers.length}</span>
-                        </div>
-                        <div class="hidden sm:block mt-2 space-y-1">
-                            <div class="flex items-center -space-x-1.5 overflow-hidden">
-                                ${shown.map(m => {
-                                    const name = formatDisplayName(m.displayName);
-                                    return `
-                                        <div title="${escapeHtml(name)} (In Office)" class="w-6 h-6 rounded-full text-[10px] font-bold text-white flex items-center justify-center ring-2 ring-white shrink-0" style="background-color: ${m.color || '#0f6e53'}">
-                                            ${getInitials(name)}
-                                        </div>
-                                    `;
-                                }).join('')}
-                                ${extra > 0 ? `<div class="w-6 h-6 rounded-full text-[9px] font-bold bg-stone-200 text-stone-700 flex items-center justify-center ring-2 ring-white">+${extra}</div>` : ''}
-                            </div>
-                            <div class="text-[10px] font-semibold text-emerald-800">
-                                ${wfoMembers.length} in office
-                            </div>
-                        </div>
-                    `;
-                }
-
-                cell.innerHTML = `
-                    <div class="flex items-center justify-center sm:justify-between gap-1">
-                        <span class="text-[11px] sm:text-xs font-semibold w-6 h-6 flex items-center justify-center rounded-full ${
-                            isToday ? 'bg-stone-900 text-white shadow-sm' : isWeekend ? 'text-stone-400' : 'text-stone-700'
-                        }">${day}</span>
-                        ${desktopBadgeHtml}
-                    </div>
-                    <div class="flex flex-col gap-0.5 mt-1 sm:mt-0">
-                        ${mobileStatusPillHtml}
-                        ${teamHtml}
-                    </div>
-                `;
-
-                grid.appendChild(cell);
-            }
-        }
-
-        function renderDayPanel() {
-            const [y, m, d] = state.selectedDate.split('-').map(Number);
-            const dt = new Date(y, m - 1, d);
-            const formattedDate = dt.toLocaleDateString('en-US', {
-                weekday: 'long', month: 'short', day: 'numeric'
-            });
-            const shortDate = dt.toLocaleDateString('en-US', {
-                month: 'short', day: 'numeric'
-            });
-            document.getElementById('dayPanelTitle').textContent = formattedDate;
-            document.getElementById('mobileQuickDateShort').textContent = shortDate;
-
-            const myStatus = state.myProfile?.plans?.[state.selectedDate] || null;
-
-            const btnWfo = document.getElementById('btnStatusWfo');
-            const btnWfh = document.getElementById('btnStatusWfh');
-            const btnLeave = document.getElementById('btnStatusLeave');
-
-            btnWfo.className = myStatus === 'wfo'
-                ? 'min-h-[42px] py-2.5 px-3 rounded-xl text-xs font-semibold border-2 border-emerald-700 bg-emerald-700 text-white shadow-sm flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]'
-                : 'min-h-[42px] py-2.5 px-3 rounded-xl text-xs font-semibold border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]';
-
-            btnWfh.className = myStatus === 'wfh'
-                ? 'min-h-[42px] py-2.5 px-3 rounded-xl text-xs font-semibold border-2 border-sky-700 bg-sky-700 text-white shadow-sm flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]'
-                : 'min-h-[42px] py-2.5 px-3 rounded-xl text-xs font-semibold border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100 flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]';
-
-            btnLeave.className = myStatus === 'leave'
-                ? 'min-h-[42px] py-2.5 px-3 rounded-xl text-xs font-semibold border-2 border-amber-500 bg-amber-500 text-white shadow-sm flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]'
-                : 'min-h-[42px] py-2.5 px-3 rounded-xl text-xs font-semibold border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]';
-
-            const wfo = [], wfh = [], leave = [];
-            state.members.forEach(member => {
-                const st = member.plans?.[state.selectedDate];
-                if (st === 'wfo') wfo.push(member);
-                else if (st === 'wfh') wfh.push(member);
-                else if (st === 'leave') leave.push(member);
-            });
-
-            document.getElementById('dayPanelTotalWfo').textContent = `${wfo.length} in office`;
-            document.getElementById('mobileQuickWfoCount').textContent = `${wfo.length} WFO`;
-            document.getElementById('dayCountWfo').textContent = wfo.length;
-            document.getElementById('dayCountWfh').textContent = wfh.length;
-            document.getElementById('dayCountLeave').textContent = leave.length;
-
-            const renderMemberRow = (list, emptyText) => {
-                if (list.length === 0) return `<p class="text-xs text-stone-400 italic pl-1">${emptyText}</p>`;
-                return list.map(member => {
-                    const name = formatDisplayName(member.displayName);
-                    return `
-                        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-stone-50/90 border border-stone-100">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <div class="w-7 h-7 rounded-lg text-[10px] font-bold text-white flex items-center justify-center shrink-0" style="background-color: ${member.color || '#0f6e53'}">
-                                    ${getInitials(name)}
-                                </div>
-                                <span class="text-xs font-semibold text-stone-800 truncate">
-                                    ${escapeHtml(name)}
-                                    ${isMe(member) ? '<span class="text-stone-400 font-normal ml-1">(You)</span>' : ''}
-                                </span>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            };
-
-            document.getElementById('dayListWfo').innerHTML = renderMemberRow(wfo, 'No one scheduled in office');
-            document.getElementById('dayListWfh').innerHTML = renderMemberRow(wfh, 'No one marked WFH');
-            document.getElementById('dayListLeave').innerHTML = renderMemberRow(leave, 'No one on leave');
-        }
-
-        function renderTeamOverview() {
-            const monthPrefix = getMonthPrefix();
-            const cardsGrid = document.getElementById('teamCardsGrid');
-
-            if (state.members.length === 0) {
-                cardsGrid.innerHTML = `<p class="text-sm text-stone-500 col-span-full">No teammates in this room yet.</p>`;
-                return;
-            }
-
-            cardsGrid.innerHTML = state.members.map(member => {
-                const name = formatDisplayName(member.displayName);
-                const target = member.targetDays || 10;
-                const planned = countMemberWfoInMonth(member, monthPrefix);
-                const pct = Math.min(100, Math.round((planned / target) * 100));
-                const met = planned >= target;
-                const self = isMe(member);
-
-                return `
-                    <div class="surface-card rounded-2xl border ${self ? 'border-emerald-400 ring-1 ring-emerald-200/70' : 'border-stone-200/80'} p-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <div class="w-9 h-9 rounded-xl text-xs font-bold text-white flex items-center justify-center shrink-0 shadow-sm" style="background-color: ${member.color || '#0f6e53'}">
-                                    ${getInitials(name)}
-                                </div>
-                                <div class="min-w-0">
-                                    <p class="text-sm font-semibold text-stone-900 truncate">
-                                        ${escapeHtml(name)}
-                                        ${self ? '<span class="text-xs font-medium text-emerald-700 ml-1">(You)</span>' : ''}
-                                    </p>
-                                    <p class="text-xs text-stone-500">${planned} / ${target} office days</p>
-                                </div>
-                            </div>
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${met ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-100 text-stone-600'}">
-                                ${met ? 'Goal Met' : `${target - planned} left`}
-                            </span>
-                        </div>
-                        <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden mt-3">
-                            <div class="h-full rounded-full transition-all duration-500 ${met ? 'bg-emerald-600' : 'bg-sky-600'}" style="width: ${pct}%"></div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const daysInMonth = new Date(state.selectedYear, state.selectedMonth + 1, 0).getDate();
-            const weekdays = [];
-            for (let d = 1; d <= daysInMonth; d++) {
-                const dt = new Date(state.selectedYear, state.selectedMonth, d);
-                if (dt.getDay() !== 0 && dt.getDay() !== 6) {
-                    weekdays.push({
-                        day: d,
-                        key: formatDateKey(state.selectedYear, state.selectedMonth, d),
-                        shortDay: dt.toLocaleDateString('en-US', { weekday: 'narrow' })
-                    });
-                }
-            }
-
-            const table = document.getElementById('teamMatrixTable');
-            let html = `
-                <thead>
-                    <tr class="bg-stone-50 border-b border-stone-200 text-[11px] font-semibold text-stone-500">
-                        <th class="py-2.5 px-3 sm:px-4 sticky left-0 bg-stone-50 z-10 min-w-[128px] sm:min-w-[156px] border-r border-stone-200 shadow-[2px_0_6px_-3px_rgba(28,25,23,0.08)]">Teammate</th>
-                        ${weekdays.map(w => `
-                            <th class="py-2 px-1.5 text-center min-w-[34px]">
-                                <div class="text-[10px] text-stone-400">${w.shortDay}</div>
-                                <div class="text-stone-700 font-semibold">${w.day}</div>
-                            </th>
-                        `).join('')}
-                        <th class="py-2.5 px-3 text-center border-l border-stone-200">WFO</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-stone-100 text-xs">
-            `;
-
-            state.members.forEach(member => {
-                const name = formatDisplayName(member.displayName);
-                const wfoCount = countMemberWfoInMonth(member, monthPrefix);
-                const self = isMe(member);
-                html += `
-                    <tr class="${self ? 'bg-emerald-50/35' : 'hover:bg-stone-50/70'}">
-                        <td class="py-2.5 px-3 sm:px-4 sticky left-0 ${self ? 'bg-emerald-50/95' : 'bg-white'} z-10 border-r border-stone-200 shadow-[2px_0_6px_-3px_rgba(28,25,23,0.08)] font-semibold text-stone-800 whitespace-nowrap">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${member.color || '#0f6e53'}"></span>
-                                <span class="truncate max-w-[96px] sm:max-w-[125px]">${escapeHtml(name)}${self ? ' (You)' : ''}</span>
-                            </div>
-                        </td>
-                        ${weekdays.map(w => {
-                            const st = member.plans?.[w.key];
-                            let inner = `<span class="text-stone-300">·</span>`;
-                            if (st === 'wfo') inner = `<span class="w-6 h-6 mx-auto rounded-md bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center shadow-sm">O</span>`;
-                            else if (st === 'wfh') inner = `<span class="w-6 h-6 mx-auto rounded-md bg-sky-100 text-sky-800 text-[10px] font-bold flex items-center justify-center">H</span>`;
-                            else if (st === 'leave') inner = `<span class="w-6 h-6 mx-auto rounded-md bg-amber-100 text-amber-800 text-[10px] font-bold flex items-center justify-center">L</span>`;
-
-                            if (self) {
-                                return `<td class="py-1.5 px-1 text-center"><button type="button" onclick="window.app.cycleDayStatus('${w.key}')" title="Click to update ${w.key}" class="w-7 h-7 mx-auto rounded-lg hover:bg-stone-200/70 flex items-center justify-center transition-transform active:scale-90">${inner}</button></td>`;
-                            }
-                            return `<td class="py-1.5 px-1 text-center">${inner}</td>`;
-                        }).join('')}
-                        <td class="py-2.5 px-3 text-center font-bold border-l border-stone-200 ${wfoCount >= (member.targetDays || 10) ? 'text-emerald-700' : 'text-stone-700'}">
-                            ${wfoCount}
-                        </td>
-                    </tr>
-                `;
-            });
-
-            html += `</tbody>`;
-            table.innerHTML = html;
-        }
-
-        // ==========================================
-        // 8. PROFILE MODAL & NAME PRIMARY KEY UX
-        // ==========================================
-        function renderExistingMemberChips() {
-            const section = document.getElementById('existingMembersSection');
-            const container = document.getElementById('existingMembersChips');
-
-            const candidates = state.members.filter(m => state.isSwitchingProfile || !isMe(m));
-            if (candidates.length === 0) {
-                section.classList.add('hidden');
-                return;
-            }
-
-            section.classList.remove('hidden');
-            container.innerHTML = candidates.map(m => {
-                const name = formatDisplayName(m.displayName);
-                const count = Object.keys(m.plans || {}).length;
-                return `
-                    <button type="button" onclick="window.app.selectExistingMember('${m.nameKey}')" class="inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-xl bg-white hover:bg-emerald-50 border border-stone-200 hover:border-emerald-300 text-xs font-semibold text-stone-700 transition-all active:scale-95">
-                        <span class="w-5 h-5 rounded-md text-[9px] font-bold text-white flex items-center justify-center shrink-0" style="background-color: ${m.color || '#0f6e53'}">${getInitials(name)}</span>
-                        <span class="max-w-[115px] truncate">${escapeHtml(name)}</span>
-                        <span class="text-[10px] text-stone-400 font-normal">${count}d</span>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function updateNameKeyHint() {
-            const input = document.getElementById('inputDisplayName');
-            const hint = document.getElementById('nameKeyHint');
-            const submitBtn = document.getElementById('profileSubmitBtn');
-            const formattedName = formatDisplayName(input.value);
-            const typedKey = normalizeNameKey(formattedName);
-
-            if (!typedKey) {
-                hint.className = 'mt-2 text-[11px] leading-relaxed rounded-xl px-3 py-2 bg-stone-50 text-stone-600 border border-stone-200/70';
-                hint.textContent = 'Names are case-insensitive and automatically capitalized. Use the same name across devices to sync dates.';
-                submitBtn.textContent = 'Save & Sync Profile';
-                return;
-            }
-
-            const existing = state.members.find(m => m.nameKey === typedKey);
-            const monthPrefix = getMonthPrefix();
-
-            if (existing && state.myProfile && existing.nameKey === state.myProfile.nameKey && !state.isSwitchingProfile) {
-                hint.className = 'mt-2 text-[11px] leading-relaxed rounded-xl px-3 py-2 bg-emerald-50 text-emerald-900 border border-emerald-200/80';
-                hint.innerHTML = `<strong>Active profile (${escapeHtml(formattedName)}).</strong> Your synced dates are preserved when updating your goal or avatar color.`;
-                submitBtn.textContent = 'Update Profile';
-            } else if (existing) {
-                const existingDisplay = formatDisplayName(existing.displayName);
-                const wfoThisMonth = countMemberWfoInMonth(existing, monthPrefix);
-                const totalDates = Object.keys(existing.plans || {}).length;
-                hint.className = 'mt-2 text-[11px] leading-relaxed rounded-xl px-3 py-2 bg-emerald-50 text-emerald-900 border border-emerald-200/80';
-                hint.innerHTML = `<strong>Existing profile found</strong> (${totalDates} saved date${totalDates === 1 ? '' : 's'}, ${wfoThisMonth} WFO this month). Saving links this device as <strong>${escapeHtml(existingDisplay)}</strong> — no duplicate created.`;
-                submitBtn.textContent = `Sync as ${existingDisplay}`;
-
-                if (!state.profileMetaDirty) {
-                    document.getElementById('inputTargetDays').value = existing.targetDays || 10;
-                    state.pickedColor = existing.color || AVATAR_COLORS[0];
-                    renderColorPicker();
-                }
-            } else if (state.myProfile && !state.isSwitchingProfile) {
-                hint.className = 'mt-2 text-[11px] leading-relaxed rounded-xl px-3 py-2 bg-sky-50 text-sky-900 border border-sky-200/80';
-                hint.innerHTML = `<strong>Rename profile:</strong> Your dates will move from <em>${escapeHtml(formatDisplayName(state.myProfile.displayName))}</em> to <strong>${escapeHtml(formattedName)}</strong> with no duplicate left behind.`;
-                submitBtn.textContent = `Rename to ${formattedName}`;
-            } else {
-                hint.className = 'mt-2 text-[11px] leading-relaxed rounded-xl px-3 py-2 bg-stone-50 text-stone-600 border border-stone-200/70';
-                hint.innerHTML = `<strong>New profile:</strong> Displays as <strong>${escapeHtml(formattedName)}</strong> in room <span class="font-code font-semibold">${escapeHtml(state.roomCode || '')}</span>.`;
-                submitBtn.textContent = `Join as ${formattedName}`;
-            }
-        }
-
-        function openProfileModal(isOnboarding = false) {
-            const modal = document.getElementById('profileModal');
-            const closeBtn = document.getElementById('closeProfileBtn');
-            const switchBtn = document.getElementById('switchPersonBtn');
-
-            state.isSwitchingProfile = false;
-            state.profileMetaDirty = false;
-
-            closeBtn.style.display = isOnboarding && !state.myProfile ? 'none' : 'block';
-            switchBtn.classList.toggle('hidden', !state.myProfile);
-
-            document.getElementById('inputDisplayName').value = state.myProfile ? formatDisplayName(state.myProfile.displayName) : '';
-            document.getElementById('inputTargetDays').value = state.myProfile?.targetDays || 10;
-            state.pickedColor = state.myProfile?.color || AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)];
-
-            renderColorPicker();
-            renderExistingMemberChips();
-            updateNameKeyHint();
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function renderColorPicker() {
-            const grid = document.getElementById('colorPickerGrid');
-            grid.innerHTML = AVATAR_COLORS.map(c => `
-                <button type="button" onclick="window.app.pickColor('${c}')" class="w-9 h-9 rounded-xl transition-transform ${state.pickedColor === c ? 'ring-2 ring-offset-2 ring-stone-900 scale-110' : 'hover:scale-105'}" style="background-color: ${c}"></button>
-            `).join('');
-        }
-
-        // ==========================================
-        // 9. USER INTERACTIONS & ACTIONS
-        // ==========================================
-        window.app = {
-            handleLandingCodeInput() {
-                const input = document.getElementById('landingRoomInput');
-                const cleaned = input.value.toUpperCase().replace(/[^A-Z0-9-_]/g, '').slice(0, 24);
-                if (input.value !== cleaned) input.value = cleaned;
-                updateLandingCodeHint();
-            },
-
-            generateLandingCode() {
-                const code = createUniqueTeamCode();
-                const input = document.getElementById('landingRoomInput');
-                input.value = code;
-                updateLandingCodeHint();
-                showToast(`Generated team code ${code}!`, "info");
-            },
-
-            async shareLandingCode() {
-                const code = sanitizeRoomCode(document.getElementById('landingRoomInput').value);
-                if (!code) return;
-                await triggerNativeShare(code);
-            },
-
-            enterFromLanding(e) {
-                e.preventDefault();
-                const code = sanitizeRoomCode(document.getElementById('landingRoomInput').value);
-                if (!code) {
-                    showToast("Enter a team code or tap Generate Code.", "error");
-                    return;
-                }
-                this.enterRoomCode(code);
-            },
-
-            enterRoomCode(code) {
-                const clean = sanitizeRoomCode(code);
-                if (!clean) return;
-                state.roomCode = clean;
-                state.activeNameKey = getSavedNameKey(clean);
-                state.paintMode = null;
-                addRecentRoom(clean);
-
-                try {
-                    const url = new URL(window.location.href);
-                    url.searchParams.set('room', clean);
-                    window.history.replaceState({}, '', url.toString());
-                } catch (_) {}
-
-                syncShellVisibility();
-                processRoomData();
-                showToast(`Entered room ${clean}`, "info");
-            },
-
-            returnToLanding() {
-                this.closeRoomModal();
-                this.closeProfileModal();
-                this.closeDaySheet();
-                state.roomCode = null;
-                state.myProfile = null;
-                state.members = [];
-                state.paintMode = null;
-                document.getElementById('landingRoomInput').value = '';
-
-                try {
-                    const url = new URL(window.location.href);
-                    url.searchParams.delete('room');
-                    window.history.replaceState({}, '', url.toString());
-                } catch (_) {}
-
-                syncShellVisibility();
-            },
-
-            setTab(tab) {
-                state.activeTab = tab;
-                const isCal = tab === 'calendar';
-
-                document.getElementById('viewCalendar').classList.toggle('hidden', !isCal);
-                document.getElementById('viewTeam').classList.toggle('hidden', isCal);
-
-                if (!isCal) {
-                    this.closeDaySheet();
-                    state.paintMode = null;
-                    renderPaintModeUI();
-                }
-
-                document.getElementById('tabCalendarDesktop').className = isCal
-                    ? 'px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-stone-900 shadow-sm flex items-center gap-2'
-                    : 'px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-stone-600 hover:text-stone-900 flex items-center gap-2';
-                document.getElementById('tabTeamDesktop').className = !isCal
-                    ? 'px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-stone-900 shadow-sm flex items-center gap-2'
-                    : 'px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-stone-600 hover:text-stone-900 flex items-center gap-2';
-
-                document.getElementById('tabCalendarMobile').className = isCal
-                    ? 'flex-1 min-h-[44px] py-2 rounded-xl text-xs font-semibold bg-stone-900 text-white shadow-sm flex items-center justify-center gap-1.5 transition-all active:scale-95'
-                    : 'flex-1 min-h-[44px] py-2 rounded-xl text-xs font-semibold text-stone-600 flex items-center justify-center gap-1.5 transition-all active:scale-95';
-                document.getElementById('tabTeamMobile').className = !isCal
-                    ? 'flex-1 min-h-[44px] py-2 rounded-xl text-xs font-semibold bg-stone-900 text-white shadow-sm flex items-center justify-center gap-1.5 transition-all active:scale-95'
-                    : 'flex-1 min-h-[44px] py-2 rounded-xl text-xs font-semibold text-stone-600 flex items-center justify-center gap-1.5 transition-all active:scale-95';
-
-                if (!isCal) renderTeamOverview();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                lucide.createIcons();
-            },
-
-            setPaintMode(mode) {
-                if (mode && !state.myProfile) {
-                    openProfileModal(true);
-                    return;
-                }
-                state.paintMode = state.paintMode === mode ? null : mode;
-                renderPaintModeUI();
-                renderCalendar();
-                lucide.createIcons();
-            },
-
-            async handleCalendarCellClick(dateKey) {
-                state.selectedDate = dateKey;
-
-                if (state.paintMode) {
-                    if (!state.myProfile) {
-                        openProfileModal(true);
-                        return;
-                    }
-                    const current = state.myProfile.plans?.[dateKey] || null;
-                    let nextStatus = null;
-
-                    if (state.paintMode === 'clear') {
-                        nextStatus = null;
-                    } else if (current === state.paintMode) {
-                        nextStatus = null;
-                    } else {
-                        nextStatus = state.paintMode;
-                    }
-
-                    await updateMyPlanDates({ [dateKey]: nextStatus });
-                    return;
-                }
-
-                renderCalendar();
-                renderDayPanel();
-                lucide.createIcons();
-                if (window.innerWidth < 1024) {
-                    this.openDaySheet();
-                }
-            },
-
-            openDaySheet() {
-                if (window.innerWidth >= 1024) return;
-                const drawer = document.getElementById('dayPanelDrawer');
-                const backdrop = document.getElementById('daySheetBackdrop');
-                backdrop.classList.remove('hidden');
-                requestAnimationFrame(() => {
-                    drawer.classList.add('sheet-open');
-                });
-                document.body.style.overflow = 'hidden';
-            },
-
-            closeDaySheet() {
-                const drawer = document.getElementById('dayPanelDrawer');
-                const backdrop = document.getElementById('daySheetBackdrop');
-                drawer.classList.remove('sheet-open');
-                backdrop.classList.add('hidden');
-                document.body.style.overflow = '';
-            },
-
-            changeMonth(delta) {
-                state.selectedMonth += delta;
-                if (state.selectedMonth > 11) {
-                    state.selectedMonth = 0;
-                    state.selectedYear++;
-                } else if (state.selectedMonth < 0) {
-                    state.selectedMonth = 11;
-                    state.selectedYear--;
-                }
-                renderAll();
-            },
-
-            goToToday() {
-                const t = new Date();
-                state.selectedYear = t.getFullYear();
-                state.selectedMonth = t.getMonth();
-                state.selectedDate = getTodayKey();
-                renderAll();
-            },
-
-            selectTodayAndInspect() {
-                state.paintMode = null;
-                this.goToToday();
-                if (window.innerWidth < 1024) {
-                    this.openDaySheet();
-                }
-            },
-
-            async setMyDayStatus(status) {
-                if (!state.myProfile) {
-                    openProfileModal(true);
-                    return;
-                }
-                await updateMyPlanDates({ [state.selectedDate]: status });
-            },
-
-            async cycleDayStatus(dateKey) {
-                if (!state.myProfile) {
-                    openProfileModal(true);
-                    return;
-                }
-                state.selectedDate = dateKey;
-                const current = state.myProfile.plans?.[dateKey] || null;
-                const order = [null, 'wfo', 'wfh', 'leave'];
-                const next = order[(order.indexOf(current) + 1) % order.length];
-                await updateMyPlanDates({ [dateKey]: next });
-            },
-
-            setMemberFilter(nameKey) {
-                state.filterMemberKey = nameKey;
-                renderCalendar();
-            },
-
-            setWfoOnly(checked) {
-                state.filterWfoOnly = checked;
-                renderCalendar();
-            },
-
-            openProfileModal() {
-                openProfileModal(false);
-            },
-
-            closeProfileModal() {
-                const modal = document.getElementById('profileModal');
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                state.isSwitchingProfile = false;
-            },
-
-            startSwitchPerson() {
-                state.isSwitchingProfile = true;
-                state.profileMetaDirty = false;
-                document.getElementById('inputDisplayName').value = '';
-                document.getElementById('inputDisplayName').focus();
-                document.getElementById('inputTargetDays').value = 10;
-                state.pickedColor = AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)];
-                renderColorPicker();
-                renderExistingMemberChips();
-                updateNameKeyHint();
-            },
-
-            handleNameInput() {
-                updateNameKeyHint();
-            },
-
-            markMetaDirty() {
-                state.profileMetaDirty = true;
-            },
-
-            pickColor(color) {
-                state.pickedColor = color;
-                state.profileMetaDirty = true;
-                renderColorPicker();
-            },
-
-            async selectExistingMember(nameKey) {
-                const targetMember = state.members.find(m => m.nameKey === nameKey);
-                if (!targetMember) return;
-                const formattedName = formatDisplayName(targetMember.displayName);
-
-                if (!targetMember.hasCanonicalDoc || (targetMember.legacyDocIds && targetMember.legacyDocIds.length > 0)) {
-                    await saveProfileRecord(targetMember.nameKey, {
-                        displayName: formattedName,
-                        targetDays: targetMember.targetDays || 10,
-                        color: targetMember.color || '#0f6e53',
-                        plans: targetMember.plans || {}
-                    }, targetMember.legacyDocIds || []);
-                }
-
-                state.activeNameKey = targetMember.nameKey;
-                saveActiveNameKey(state.roomCode, targetMember.nameKey);
-                this.closeProfileModal();
-                processRoomData();
-                showToast(`Synced with ${formattedName}!`);
-            },
-
-            async saveProfile(e) {
-                e.preventDefault();
-                const displayName = formatDisplayName(document.getElementById('inputDisplayName').value);
-                const nameKey = normalizeNameKey(displayName);
-                const targetDays = Math.max(1, Math.min(31, parseInt(document.getElementById('inputTargetDays').value, 10) || 10));
-
-                if (!nameKey) {
-                    showToast("Please enter a valid name with letters or numbers.", "error");
-                    return;
-                }
-
-                const existingMatch = state.members.find(m => m.nameKey === nameKey);
-                const previousProfile = state.myProfile;
-
-                let plansToKeep = {};
-                let docsToDelete = [];
-                let toastMessage = `Profile "${displayName}" saved!`;
-
-                if (existingMatch) {
-                    plansToKeep = { ...(existingMatch.plans || {}) };
-                    docsToDelete = [...(existingMatch.legacyDocIds || [])];
-                    toastMessage = previousProfile && previousProfile.nameKey === nameKey && !state.isSwitchingProfile
-                        ? "Profile updated!"
-                        : `Synced with ${displayName} — all dates loaded!`;
-                } else if (previousProfile && !state.isSwitchingProfile) {
-                    plansToKeep = { ...(previousProfile.plans || {}) };
-                    docsToDelete = [
-                        getCanonicalDocId(state.roomCode, previousProfile.nameKey),
-                        ...(previousProfile.legacyDocIds || [])
-                    ];
-                    toastMessage = `Renamed to ${displayName} & synced your dates!`;
-                } else {
-                    plansToKeep = {};
-                    toastMessage = `Joined room as ${displayName}!`;
-                }
-
-                const ok = await saveProfileRecord(nameKey, {
-                    displayName,
-                    targetDays,
-                    color: state.pickedColor,
-                    plans: plansToKeep
-                }, docsToDelete);
-
-                if (ok) {
-                    state.activeNameKey = nameKey;
-                    saveActiveNameKey(state.roomCode, nameKey);
-                    this.closeProfileModal();
-                    processRoomData();
-                    showToast(toastMessage);
-                }
-            },
-
-            openRoomModal() {
-                document.getElementById('inputRoomCode').value = state.roomCode || '';
-                const modal = document.getElementById('roomModal');
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                lucide.createIcons();
-            },
-
-            closeRoomModal() {
-                const modal = document.getElementById('roomModal');
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            },
-
-            generateModalCode() {
-                document.getElementById('inputRoomCode').value = createUniqueTeamCode();
-            },
-
-            switchRoom(e) {
-                e.preventDefault();
-                const code = sanitizeRoomCode(document.getElementById('inputRoomCode').value);
-                if (!code) return;
-                this.closeRoomModal();
-                this.enterRoomCode(code);
-            },
-
-            async shareRoomLink() {
-                if (!state.roomCode) return;
-                await triggerNativeShare(state.roomCode);
-            },
-
-            async copyShareLink() {
-                await this.shareRoomLink();
-            }
-        };
-
-        window.addEventListener('resize', () => {
-            if (window.innerWidth >= 1024) {
-                window.app.closeDaySheet();
-            }
-        });
-
-        // Start App
-        syncShellVisibility();
-        if (state.roomCode) {
-            addRecentRoom(state.roomCode);
-        }
-        initFirebase();
-    </script>
-</body>
-</html>
