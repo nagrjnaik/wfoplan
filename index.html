@@ -892,6 +892,28 @@
         </div>
     </div>
 
+    <!-- MODAL 5: Remove Teammate Confirmation -->
+    <div id="deleteMemberModal" onclick="if (event.target === this) window.app.closeDeleteMemberModal()" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/50 backdrop-blur-sm sm:p-4">
+        <div class="modal-panel bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-sm w-full p-5 sm:p-6 border border-stone-200/80" style="padding-bottom: calc(1.5rem + var(--safe-bottom));">
+            <div class="sm:hidden flex justify-center -mt-1 mb-3">
+                <div class="w-10 h-1.5 rounded-full bg-stone-200"></div>
+            </div>
+            <div class="flex items-center gap-2.5 mb-2">
+                <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-700 border border-rose-200/70 flex items-center justify-center shrink-0">
+                    <i data-lucide="user-x" class="w-4 h-4"></i>
+                </div>
+                <h3 class="font-serif-display text-lg font-semibold text-stone-900">Delete User?</h3>
+            </div>
+            <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">
+                Are you sure you want to permanently delete <strong id="deleteMemberNameLabel" class="text-stone-800">this user</strong> and all of their attendance records from this room? This cannot be undone.
+            </p>
+            <div class="flex gap-2 mt-5">
+                <button type="button" onclick="window.app.closeDeleteMemberModal()" class="flex-1 min-h-[44px] py-2.5 rounded-xl border border-stone-200 text-sm font-semibold text-stone-600 hover:bg-stone-50">Cancel</button>
+                <button type="button" id="confirmDeleteMemberBtn" onclick="window.app.confirmDeleteMember()" class="flex-1 min-h-[44px] py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold active:scale-[0.98] transition-all">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification Container (Top-center on mobile, bottom-right on desktop) -->
     <div id="toastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 sm:top-auto sm:left-auto sm:translate-x-0 sm:bottom-6 sm:right-6 z-50 flex flex-col gap-2 pointer-events-none w-[calc(100%-2rem)] max-w-xs sm:w-auto"></div>
 
@@ -1037,6 +1059,8 @@
             selectedDate: formatDateKey(now.getFullYear(), now.getMonth(), now.getDate()),
             activeTab: 'calendar',
             paintMode: null, // null (inspect) | 'wfo' | 'wfh' | 'leave' | 'od'
+            matrixDeleteMode: false,
+            pendingDeleteMemberKey: null,
             filterMemberKey: 'ALL',
             filterWfoOnly: false,
             pickedColor: AVATAR_COLORS[0],
@@ -2011,7 +2035,12 @@
             let html = `
                 <thead>
                     <tr class="bg-stone-50 border-b border-stone-200 text-[11px] font-semibold text-stone-500">
-                        <th class="py-2.5 px-3 sm:px-4 sticky left-0 bg-stone-50 z-10 min-w-[128px] sm:min-w-[156px] border-r border-stone-200 shadow-[2px_0_6px_-3px_rgba(28,25,23,0.08)]">Teammate</th>
+                        <th onclick="window.app.toggleMatrixDeleteMode()" class="py-2.5 px-3 sm:px-4 sticky left-0 ${state.matrixDeleteMode ? 'bg-rose-50 text-rose-700' : 'bg-stone-50'} z-10 min-w-[138px] sm:min-w-[168px] border-r border-stone-200 shadow-[2px_0_6px_-3px_rgba(28,25,23,0.08)] cursor-pointer select-none transition-colors">
+                            <div class="flex items-center justify-between gap-2">
+                                <span>Teammate</span>
+                                ${state.matrixDeleteMode ? '<span class="px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[9px] font-bold uppercase tracking-wide">Done</span>' : ''}
+                            </div>
+                        </th>
                         ${allDays.map(w => `
                             <th class="py-2 px-1 text-center min-w-[36px] ${w.isWeekend ? 'weekend-col-head' : ''}">
                                 <div class="text-[10px] ${w.isWeekend ? 'text-rose-500 font-bold' : 'text-stone-400'}">${w.shortDay}</div>
@@ -2032,7 +2061,10 @@
                     <tr class="${self ? 'bg-emerald-50/35' : 'hover:bg-stone-50/70'}">
                         <td class="py-2.5 px-3 sm:px-4 sticky left-0 ${self ? 'bg-emerald-50/95' : 'bg-white'} z-10 border-r border-stone-200 shadow-[2px_0_6px_-3px_rgba(28,25,23,0.08)] font-semibold text-stone-800 whitespace-nowrap">
                             <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${member.color || '#0f6e53'}"></span>
+                                ${state.matrixDeleteMode
+                                    ? `<button type="button" onclick="event.stopPropagation(); window.app.openDeleteMemberModal('${escapeHtml(member.nameKey)}')" title="Delete ${escapeHtml(name)}" aria-label="Delete ${escapeHtml(name)}" class="w-6 h-6 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 flex items-center justify-center shrink-0 transition-all active:scale-90"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>`
+                                    : `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${member.color || '#0f6e53'}"></span>`
+                                }
                                 <span class="truncate max-w-[96px] sm:max-w-[125px]">${escapeHtml(name)}${self ? ' (You)' : ''}</span>
                             </div>
                         </td>
@@ -2217,6 +2249,8 @@
                 state.roomCode = clean;
                 state.activeNameKey = getSavedNameKey(clean);
                 state.paintMode = null;
+                state.matrixDeleteMode = false;
+                this.closeDeleteMemberModal();
                 addRecentRoom(clean);
 
                 try {
@@ -2234,12 +2268,14 @@
                 this.closeRoomModal();
                 this.closeProfileModal();
                 this.closeClearConfirm();
+                this.closeDeleteMemberModal();
                 this.closeAboutModal();
                 this.closeDaySheet();
                 state.roomCode = null;
                 state.myProfile = null;
                 state.members = [];
                 state.paintMode = null;
+                state.matrixDeleteMode = false;
                 document.getElementById('landingRoomInput').value = '';
 
                 try {
@@ -2262,6 +2298,9 @@
                     this.closeDaySheet();
                     state.paintMode = null;
                     renderPaintModeUI();
+                } else {
+                    state.matrixDeleteMode = false;
+                    this.closeDeleteMemberModal();
                 }
 
                 document.getElementById('tabCalendarDesktop').className = isCal
@@ -2313,6 +2352,95 @@
                 lucide.createIcons();
                 if (window.innerWidth < 1024) {
                     this.openDaySheet();
+                }
+            },
+
+            toggleMatrixDeleteMode() {
+                if (state.members.length === 0) {
+                    state.matrixDeleteMode = false;
+                    return;
+                }
+                state.matrixDeleteMode = !state.matrixDeleteMode;
+                renderTeamOverview();
+                lucide.createIcons();
+            },
+
+            openDeleteMemberModal(nameKey) {
+                const targetMember = state.members.find(m => m.nameKey === nameKey);
+                if (!targetMember) return;
+                state.pendingDeleteMemberKey = nameKey;
+                const formattedName = formatDisplayName(targetMember.displayName);
+                document.getElementById('deleteMemberNameLabel').textContent = formattedName;
+
+                const modal = document.getElementById('deleteMemberModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                lucide.createIcons();
+            },
+
+            closeDeleteMemberModal() {
+                state.pendingDeleteMemberKey = null;
+                const modal = document.getElementById('deleteMemberModal');
+                if (modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            },
+
+            async confirmDeleteMember() {
+                const nameKey = state.pendingDeleteMemberKey;
+                if (!nameKey || !state.roomCode) {
+                    this.closeDeleteMemberModal();
+                    return;
+                }
+
+                const targetMember = state.members.find(m => m.nameKey === nameKey);
+                const formattedName = targetMember ? formatDisplayName(targetMember.displayName) : 'Teammate';
+                const deletingSelf = Boolean(targetMember && isMe(targetMember));
+
+                // Collect canonical doc ID + any legacy/duplicate doc IDs for this user in this room
+                const docIdsToDelete = new Set([getCanonicalDocId(state.roomCode, nameKey)]);
+                if (targetMember && Array.isArray(targetMember.legacyDocIds)) {
+                    targetMember.legacyDocIds.forEach(id => { if (id) docIdsToDelete.add(id); });
+                }
+                state.allRoomDocs.forEach(d => {
+                    if (sanitizeRoomCode(d.roomCode) === state.roomCode) {
+                        const dKey = d.nameKey || normalizeNameKey(d.displayName);
+                        if (dKey === nameKey && d.id) {
+                            docIdsToDelete.add(d.id);
+                        }
+                    }
+                });
+
+                this.closeDeleteMemberModal();
+
+                try {
+                    await Promise.all(
+                        Array.from(docIdsToDelete).map(id =>
+                            deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'wfo_members', id))
+                        )
+                    );
+
+                    // Clean up local filters & active session if deleting self
+                    if (state.filterMemberKey === nameKey) {
+                        state.filterMemberKey = 'ALL';
+                    }
+                    if (deletingSelf) {
+                        state.activeNameKey = null;
+                        saveActiveNameKey(state.roomCode, null);
+                        state.myProfile = null;
+                    }
+
+                    // Optimistic update (Firestore onSnapshot will also sync immediately)
+                    state.allRoomDocs = state.allRoomDocs.filter(d => !docIdsToDelete.has(d.id));
+                    if (state.members.length <= 1) {
+                        state.matrixDeleteMode = false;
+                    }
+                    processRoomData();
+                    showToast(`Removed ${formattedName} permanently.`, "info");
+                } catch (err) {
+                    console.error("Delete member error:", err);
+                    showToast("Failed to delete user. Check Firebase rules.", "error");
                 }
             },
 
